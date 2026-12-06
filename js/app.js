@@ -38,9 +38,13 @@
     const photos = cfg.photos;
     const getPhoto = (i) => photos[i % photos.length];
 
-    // Theme init (URL ?theme=butter overrides config)
+    // Theme & optional direct screen preview (?theme=butter&screen=4)
     const params = new URLSearchParams(window.location.search);
     applyTheme(params.get("theme") || cfg.theme);
+    const initialScreen = parseInt(params.get("screen"), 10);
+    if (initialScreen >= 1 && initialScreen <= 8) {
+      showScreen(initialScreen);
+    }
 
     if (cfg.showDemoThemeSwitcher) {
       const switcher = document.getElementById("theme-switcher");
