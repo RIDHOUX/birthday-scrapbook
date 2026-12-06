@@ -3,194 +3,335 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IG Feed Carousel (4:5) — Real Web Previews</title>
+  <title>IG Feed Carousel (All 8 Screens + Download PNG)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <link rel="stylesheet" href="css/style.css" />
   <style>
     body { font-family: 'Nunito', sans-serif; }
     .font-display { font-family: 'Fredoka', cursive, sans-serif; }
-    /* Exact 4:5 Instagram Feed Ratio (432x540) */
     .ig-slide {
       width: 432px;
       height: 540px;
       flex-shrink: 0;
     }
-    /* Real iframe scaled cleanly into a crisp phone/desktop mockup */
-    .phone-frame {
-      width: 175px;
-      height: 310px;
+    .mini-phone {
+      width: 176px;
+      height: 312px;
       border-radius: 22px;
-      border: 4px solid #1D4E89;
-      background: #FDFBF7;
+      border: 3.5px solid #1D4E89;
+      box-shadow: 5px 5px 0 #102C4F;
       overflow: hidden;
       position: relative;
-      box-shadow: 5px 5px 0 #102C4F;
-    }
-    .phone-frame iframe {
-      width: 390px;
-      height: 690px;
-      border: 0;
-      transform: scale(0.428);
-      transform-origin: top left;
-      pointer-events: none;
-    }
-    .wide-frame {
-      width: 356px;
-      height: 220px;
-      border-radius: 16px;
-      border: 4px solid #1D4E89;
-      background: #FDFBF7;
-      overflow: hidden;
-      position: relative;
-      box-shadow: 5px 5px 0 #102C4F;
-    }
-    .wide-frame iframe {
-      width: 900px;
-      height: 556px;
-      border: 0;
-      transform: scale(0.386);
-      transform-origin: top left;
-      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 12px;
     }
   </style>
 </head>
 <body data-theme="sky" class="bg-[#142945] min-h-screen py-10 px-6 flex flex-col items-center gap-8">
 
-  <div class="text-center text-white max-w-xl">
-    <h1 class="font-display text-2xl">Instagram Feed Carousel (Rasio 4:5)</h1>
-    <p class="text-xs text-blue-200 mt-1">Setiap slide menampilkan tampilan web asli secara langsung. Screenshot masing-masing kotak 4:5 untuk upload ke IG Feed.</p>
+  <div class="text-center text-white max-w-2xl">
+    <h1 class="font-display text-2xl sm:text-3xl">Instagram Feed Carousel (4:5 — Semua 8 Layar)</h1>
+    <p class="text-xs text-blue-200 mt-1">Klik tombol <b>Download PNG</b> di bawah tiap slide untuk langsung unduh ukuran 1080×1350 px siap upload ke IG Feed.</p>
   </div>
 
-  <!-- 4 Slides Grid -->
-  <div class="flex flex-wrap justify-center gap-8 max-w-5xl">
+  <div class="flex flex-wrap justify-center gap-10 max-w-6xl">
 
-    <!-- SLIDE 1: COVER + POSTCARD & MEMORY.EXE -->
-    <div class="ig-slide gingham-bg relative rounded-2xl border-4 border-[#FDFBF7] shadow-2xl overflow-hidden flex flex-col justify-between p-5 text-[#1D4E89]">
-      <div class="torn-edge-top absolute top-0 left-0 right-0"></div>
-      <div class="torn-edge-bottom absolute bottom-0 left-0 right-0"></div>
+    <!-- SLIDE 1: SCREEN 1 (POSTCARD) & SCREEN 2 (SURPRISE) -->
+    <div class="flex flex-col items-center gap-3">
+      <div id="slide-1" class="ig-slide gingham-bg relative rounded-2xl border-4 border-[#FDFBF7] shadow-2xl overflow-hidden flex flex-col justify-between p-5 text-[#1D4E89]">
+        <div class="torn-edge-top absolute top-0 left-0 right-0"></div>
+        <div class="torn-edge-bottom absolute bottom-0 left-0 right-0"></div>
 
-      <div class="text-center pt-3 z-10">
-        <span class="inline-block bg-[#FDFBF7] border-2 border-[#1D4E89] rounded-full px-3 py-0.5 text-[10px] font-extrabold tracking-widest mb-1">
-          KADO ULANG TAHUN DIGITAL ✦
-        </span>
-        <h2 class="font-display text-2xl font-bold leading-tight drop-shadow-[0_2px_0_#FDFBF7]">
-          BIRTHDAY SCRAPBOOK WEB
-        </h2>
-        <p class="text-[11px] font-extrabold opacity-80">CUSTOM FOTO • LAGU • UCAPAN • INTERAKTIF</p>
-      </div>
-
-      <div class="flex justify-center items-center gap-4 my-auto z-10">
-        <div class="phone-frame -rotate-2">
-          <iframe src="index.html?screen=1" title="Screen 1"></iframe>
+        <div class="text-center pt-3 z-10">
+          <span class="inline-block bg-[#FDFBF7] border-2 border-[#1D4E89] rounded-full px-3 py-0.5 text-[10px] font-extrabold tracking-widest mb-1">
+            KADO ULANG TAHUN DIGITAL ✦
+          </span>
+          <h2 class="font-display text-2xl font-bold leading-tight">BIRTHDAY SCRAPBOOK WEB</h2>
+          <p class="text-[11px] font-extrabold opacity-80">PEMBUKAAN INTERAKTIF + LAGU CUSTOM</p>
         </div>
-        <div class="phone-frame rotate-2 mt-4">
-          <iframe src="index.html?screen=3" title="Screen 3"></iframe>
+
+        <div class="flex justify-center items-center gap-4 my-auto z-10">
+          <!-- Screen 1 -->
+          <div class="mini-phone gingham-bg -rotate-2 text-center">
+            <div class="bg-[#FDFBF7] border-2 border-[#1D4E89] rounded-2xl p-3 shadow-[3px_3px_0_#1D4E89] relative">
+              <div class="border border-dashed border-[#1D4E89] w-9 h-11 rounded text-[7px] font-extrabold flex flex-col items-center justify-center ml-auto mb-1">
+                <span>★</span><span>17 AUG</span>
+              </div>
+              <p class="font-display text-sm font-bold leading-tight mb-2">HEY YOU'VE GOT A MESSAGE!</p>
+              <div class="bg-[#1D4E89] text-white text-[9px] font-display py-1 rounded-full">OPEN POSTCARD ✉</div>
+            </div>
+          </div>
+
+          <!-- Screen 2 -->
+          <div class="mini-phone gingham-bg rotate-2 mt-4 text-center items-center">
+            <div class="w-9 h-9 rounded-full bg-[#8BB8E8] border-2 border-[#1D4E89] flex items-center justify-center text-white text-sm mb-2">✿</div>
+            <p class="font-display text-base font-bold leading-tight mb-3">ARE YOU READY FOR A SURPRISE?</p>
+            <div class="bg-[#1D4E89] text-white text-[10px] font-display px-4 py-1.5 rounded-full shadow-[0_3px_0_#102C4F]">YES, SHOW ME!</div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pb-3 px-2 z-10">
+          <span class="text-[10px] font-extrabold bg-[#FDFBF7] border-2 border-[#1D4E89] px-3 py-1 rounded-full">SLIDE 1/5 • LAYAR 1–2</span>
+          <span class="bg-[#1D4E89] text-[#FDFBF7] font-display text-xs px-4 py-1.5 rounded-full">ORDER VIA DM 💌</span>
         </div>
       </div>
-
-      <div class="flex items-center justify-between pb-3 px-2 z-10">
-        <span class="text-[11px] font-extrabold bg-[#FDFBF7] border-2 border-[#1D4E89] px-3 py-1 rounded-full">SLIDE 1/4 &rarr;</span>
-        <span class="bg-[#1D4E89] text-[#FDFBF7] font-display text-xs px-4 py-1.5 rounded-full shadow-[0_3px_0_#102C4F]">ORDER VIA DM 💌</span>
-      </div>
+      <button onclick="downloadSlide('slide-1', 'ig-slide-1-intro.png', this)" class="px-5 py-2 rounded-full bg-[#FDFBF7] text-[#1D4E89] font-display text-xs tracking-wider shadow hover:scale-105 transition">
+        ⬇ Download Slide 1 (.png)
+      </button>
     </div>
 
-    <!-- SLIDE 2: INSTANT CAMERA + POLAROID LOVE BURST -->
-    <div class="ig-slide gingham-bg relative rounded-2xl border-4 border-[#FDFBF7] shadow-2xl overflow-hidden flex flex-col justify-between p-5 text-[#1D4E89]">
-      <div class="torn-edge-top absolute top-0 left-0 right-0"></div>
-      <div class="torn-edge-bottom absolute bottom-0 left-0 right-0"></div>
+    <!-- SLIDE 2: SCREEN 3 (MEMORY.EXE + 3-PHOTO) & SCREEN 4 (CAMERA + LETTER) -->
+    <div class="flex flex-col items-center gap-3">
+      <div id="slide-2" class="ig-slide gingham-bg relative rounded-2xl border-4 border-[#FDFBF7] shadow-2xl overflow-hidden flex flex-col justify-between p-5 text-[#1D4E89]">
+        <div class="torn-edge-top absolute top-0 left-0 right-0"></div>
+        <div class="torn-edge-bottom absolute bottom-0 left-0 right-0"></div>
 
-      <div class="text-center pt-3 z-10">
-        <span class="inline-block bg-[#FDFBF7] border-2 border-[#1D4E89] rounded-full px-3 py-0.5 text-[10px] font-extrabold tracking-widest mb-1">
-          FITUR INTERAKTIF ✦
-        </span>
-        <h2 class="font-display text-2xl font-bold leading-tight drop-shadow-[0_2px_0_#FDFBF7]">
-          KAMERA POLAROID &amp; LOVE BURST
-        </h2>
-        <p class="text-[11px] font-extrabold opacity-80">FOTO KELUAR DARI KAMERA + SURAT &amp; TOMBOL HATI</p>
-      </div>
-
-      <div class="flex justify-center items-center gap-4 my-auto z-10">
-        <div class="phone-frame rotate-2">
-          <iframe src="index.html?screen=4" title="Screen 4"></iframe>
+        <div class="text-center pt-3 z-10">
+          <span class="inline-block bg-[#FDFBF7] border-2 border-[#1D4E89] rounded-full px-3 py-0.5 text-[10px] font-extrabold tracking-widest mb-1">
+            GALERI &amp; SURAT UCAPAN ✦
+          </span>
+          <h2 class="font-display text-2xl font-bold leading-tight">OS WINDOW &amp; KAMERA POLAROID</h2>
+          <p class="text-[11px] font-extrabold opacity-80">TAP FOTO UNTUK GANTI LAYAR + STRIP KAMERA</p>
         </div>
-        <div class="phone-frame -rotate-2 mt-4">
-          <iframe src="index.html?screen=5" title="Screen 5"></iframe>
+
+        <div class="flex justify-center items-center gap-4 my-auto z-10">
+          <!-- Screen 3 -->
+          <div class="mini-phone gingham-bg rotate-2 text-center">
+            <div class="bg-[#FDFBF7] border-2 border-[#1D4E89] rounded-xl overflow-hidden mb-2">
+              <div class="bg-[#8BB8E8] border-b border-[#1D4E89] px-2 py-0.5 text-[7px] font-extrabold text-white text-left">MEMORY.EXE</div>
+              <img data-photo="0" crossorigin="anonymous" src="" alt="" class="w-full h-20 object-cover" />
+            </div>
+            <div class="bg-[#1D4E89] p-1 rounded-lg grid grid-cols-3 gap-1 mb-2">
+              <img data-photo="0" crossorigin="anonymous" src="" alt="" class="w-full h-8 object-cover rounded-sm" />
+              <img data-photo="1" crossorigin="anonymous" src="" alt="" class="w-full h-8 object-cover rounded-sm" />
+              <img data-photo="2" crossorigin="anonymous" src="" alt="" class="w-full h-8 object-cover rounded-sm" />
+            </div>
+            <p class="font-display text-xs font-bold leading-tight">HAPPY BIRTHDAY MY LOVE!</p>
+          </div>
+
+          <!-- Screen 4 -->
+          <div class="mini-phone gingham-bg -rotate-2 mt-4 items-center">
+            <div class="w-24 h-12 rounded-xl bg-[#FDFBF7] border-2 border-[#1D4E89] flex items-center justify-center relative z-10 -mb-1">
+              <div class="w-6 h-6 rounded-full bg-[#1D4E89] border-2 border-[#8BB8E8]"></div>
+            </div>
+            <div class="w-20 bg-[#1D4E89] p-1 rounded-b-lg space-y-1 mb-2">
+              <img data-photo="1" crossorigin="anonymous" src="" alt="" class="w-full h-8 object-cover rounded-sm" />
+              <img data-photo="2" crossorigin="anonymous" src="" alt="" class="w-full h-8 object-cover rounded-sm" />
+              <img data-photo="3" crossorigin="anonymous" src="" alt="" class="w-full h-8 object-cover rounded-sm" />
+            </div>
+            <div class="w-full bg-[#FDFBF7] border-2 border-[#1D4E89] rounded-lg p-1.5 text-center">
+              <span class="font-display text-[10px] font-bold block">FOR YOU</span>
+              <span class="text-[7px] font-extrabold opacity-75">TO MY RIDE-OR-DIE! LOVE YOU...</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pb-3 px-2 z-10">
+          <span class="text-[10px] font-extrabold bg-[#FDFBF7] border-2 border-[#1D4E89] px-3 py-1 rounded-full">SLIDE 2/5 • LAYAR 3–4</span>
+          <span class="bg-[#1D4E89] text-[#FDFBF7] font-display text-xs px-4 py-1.5 rounded-full">ORDER VIA DM 💌</span>
         </div>
       </div>
-
-      <div class="flex items-center justify-between pb-3 px-2 z-10">
-        <span class="text-[11px] font-extrabold bg-[#FDFBF7] border-2 border-[#1D4E89] px-3 py-1 rounded-full">SLIDE 2/4 &rarr;</span>
-        <span class="bg-[#1D4E89] text-[#FDFBF7] font-display text-xs px-4 py-1.5 rounded-full shadow-[0_3px_0_#102C4F]">ORDER VIA DM 💌</span>
-      </div>
+      <button onclick="downloadSlide('slide-2', 'ig-slide-2-camera.png', this)" class="px-5 py-2 rounded-full bg-[#FDFBF7] text-[#1D4E89] font-display text-xs tracking-wider shadow hover:scale-105 transition">
+        ⬇ Download Slide 2 (.png)
+      </button>
     </div>
 
-    <!-- SLIDE 3: 3 THEMES + BOARDING PASS (DESKTOP VIEW) -->
-    <div class="ig-slide gingham-bg relative rounded-2xl border-4 border-[#FDFBF7] shadow-2xl overflow-hidden flex flex-col justify-between p-5 text-[#1D4E89]">
-      <div class="torn-edge-top absolute top-0 left-0 right-0"></div>
-      <div class="torn-edge-bottom absolute bottom-0 left-0 right-0"></div>
+    <!-- SLIDE 3: SCREEN 5 (SOLO POLAROID + LOVE) & SCREEN 6 (6-PHOTO COLLAGE) -->
+    <div class="flex flex-col items-center gap-3">
+      <div id="slide-3" class="ig-slide gingham-bg relative rounded-2xl border-4 border-[#FDFBF7] shadow-2xl overflow-hidden flex flex-col justify-between p-5 text-[#1D4E89]">
+        <div class="torn-edge-top absolute top-0 left-0 right-0"></div>
+        <div class="torn-edge-bottom absolute bottom-0 left-0 right-0"></div>
 
-      <div class="text-center pt-3 z-10">
-        <span class="inline-block bg-[#FDFBF7] border-2 border-[#1D4E89] rounded-full px-3 py-0.5 text-[10px] font-extrabold tracking-widest mb-1">
-          3 PILIHAN TEMA WARNA ✦
-        </span>
-        <h2 class="font-display text-2xl font-bold leading-tight drop-shadow-[0_2px_0_#FDFBF7]">
-          TIUP LILIN &amp; BOARDING PASS
-        </h2>
-        <p class="text-[11px] font-extrabold opacity-80">SKY BLUE • BUTTER CREAM • BLUSH BERRY</p>
-      </div>
-
-      <div class="flex flex-col items-center gap-3 my-auto z-10">
-        <div class="wide-frame">
-          <iframe src="index.html?screen=8" title="Screen 8 Boarding Pass"></iframe>
+        <div class="text-center pt-3 z-10">
+          <span class="inline-block bg-[#FDFBF7] border-2 border-[#1D4E89] rounded-full px-3 py-0.5 text-[10px] font-extrabold tracking-widest mb-1">
+            MOMEN SPESIAL ✦
+          </span>
+          <h2 class="font-display text-2xl font-bold leading-tight">LOVE BURST &amp; KOLASE 6 FOTO</h2>
+          <p class="text-[11px] font-extrabold opacity-80">TAP HATI KELUAR LOVE + ZOOM FOTO KOLASE</p>
         </div>
-        <div class="flex gap-2">
-          <span class="px-3 py-1 rounded-full bg-[#8BB8E8] border-2 border-[#1D4E89] text-[10px] font-extrabold text-white">SKY BLUE</span>
-          <span class="px-3 py-1 rounded-full bg-[#F3C86A] border-2 border-[#7C4D25] text-[10px] font-extrabold text-[#523013]">BUTTER CREAM</span>
-          <span class="px-3 py-1 rounded-full bg-[#F09BB4] border-2 border-[#8E2A4A] text-[10px] font-extrabold text-white">BLUSH BERRY</span>
+
+        <div class="flex justify-center items-center gap-4 my-auto z-10">
+          <!-- Screen 5 -->
+          <div class="mini-phone gingham-bg -rotate-2 items-center text-center">
+            <div class="gingham-frame border-2 border-[#1D4E89] rounded-xl p-1.5 mb-2">
+              <img data-photo="4" crossorigin="anonymous" src="" alt="" class="w-24 h-28 object-cover rounded-lg" />
+              <div class="w-6 h-6 rounded-full bg-[#FDFBF7] border-2 border-[#1D4E89] mx-auto -mt-3 flex items-center justify-center text-[#E6396B] text-xs">♥</div>
+            </div>
+            <div class="bg-[#FDFBF7] border border-[#1D4E89] rounded-xl p-2 text-[8px] font-extrabold leading-tight">
+              "You make my world brighter and my heart fuller."
+            </div>
+          </div>
+
+          <!-- Screen 6 -->
+          <div class="mini-phone gingham-bg rotate-2 mt-4 items-center text-center">
+            <p class="font-display text-[11px] font-bold mb-2">♡ OUR FAVORITE MOMENTS ♡</p>
+            <div class="w-full bg-[#FDFBF7] border-2 border-[#1D4E89] rounded-xl p-1.5 grid grid-cols-3 gap-1 mb-2">
+              <img data-photo="0" crossorigin="anonymous" src="" alt="" class="w-full h-11 object-cover rounded-sm" />
+              <img data-photo="1" crossorigin="anonymous" src="" alt="" class="w-full h-11 object-cover rounded-sm" />
+              <img data-photo="2" crossorigin="anonymous" src="" alt="" class="w-full h-11 object-cover rounded-sm" />
+              <img data-photo="3" crossorigin="anonymous" src="" alt="" class="w-full h-11 object-cover rounded-sm" />
+              <img data-photo="4" crossorigin="anonymous" src="" alt="" class="w-full h-11 object-cover rounded-sm" />
+              <img data-photo="5" crossorigin="anonymous" src="" alt="" class="w-full h-11 object-cover rounded-sm" />
+            </div>
+            <span class="bg-[#1D4E89] text-white text-[9px] font-display px-4 py-1 rounded-full">NEXT &rarr;</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pb-3 px-2 z-10">
+          <span class="text-[10px] font-extrabold bg-[#FDFBF7] border-2 border-[#1D4E89] px-3 py-1 rounded-full">SLIDE 3/5 • LAYAR 5–6</span>
+          <span class="bg-[#1D4E89] text-[#FDFBF7] font-display text-xs px-4 py-1.5 rounded-full">ORDER VIA DM 💌</span>
         </div>
       </div>
-
-      <div class="flex items-center justify-between pb-3 px-2 z-10">
-        <span class="text-[11px] font-extrabold bg-[#FDFBF7] border-2 border-[#1D4E89] px-3 py-1 rounded-full">SLIDE 3/4 &rarr;</span>
-        <span class="bg-[#1D4E89] text-[#FDFBF7] font-display text-xs px-4 py-1.5 rounded-full shadow-[0_3px_0_#102C4F]">ORDER VIA DM 💌</span>
-      </div>
+      <button onclick="downloadSlide('slide-3', 'ig-slide-3-collage.png', this)" class="px-5 py-2 rounded-full bg-[#FDFBF7] text-[#1D4E89] font-display text-xs tracking-wider shadow hover:scale-105 transition">
+        ⬇ Download Slide 3 (.png)
+      </button>
     </div>
 
-    <!-- SLIDE 4: CALL TO ACTION (ORDER VIA DM) -->
-    <div class="ig-slide gingham-bg relative rounded-2xl border-4 border-[#FDFBF7] shadow-2xl overflow-hidden flex flex-col justify-between p-6 text-center text-[#1D4E89]">
-      <div class="torn-edge-top absolute top-0 left-0 right-0"></div>
-      <div class="torn-edge-bottom absolute bottom-0 left-0 right-0"></div>
+    <!-- SLIDE 4: SCREEN 7 (DOODLE CAKE) & SCREEN 8 (BOARDING PASS) + 3 THEMES -->
+    <div class="flex flex-col items-center gap-3">
+      <div id="slide-4" class="ig-slide gingham-bg relative rounded-2xl border-4 border-[#FDFBF7] shadow-2xl overflow-hidden flex flex-col justify-between p-5 text-[#1D4E89]">
+        <div class="torn-edge-top absolute top-0 left-0 right-0"></div>
+        <div class="torn-edge-bottom absolute bottom-0 left-0 right-0"></div>
 
-      <div class="pt-4 z-10">
-        <span class="inline-block bg-[#FDFBF7] border-2 border-[#1D4E89] rounded-full px-3 py-0.5 text-[10px] font-extrabold tracking-widest">
-          OPEN CUSTOM ORDER ✦
-        </span>
-      </div>
+        <div class="text-center pt-3 z-10">
+          <span class="inline-block bg-[#FDFBF7] border-2 border-[#1D4E89] rounded-full px-3 py-0.5 text-[10px] font-extrabold tracking-widest mb-1">
+            FINALE PERAYAAN ✦
+          </span>
+          <h2 class="font-display text-2xl font-bold leading-tight">TIUP LILIN &amp; BOARDING PASS</h2>
+          <p class="text-[11px] font-extrabold opacity-80">TERSEDIA 3 TEMA WARNA LUCU</p>
+        </div>
 
-      <div class="bg-[#FDFBF7] border-2 border-[#1D4E89] rounded-3xl p-6 shadow-[6px_6px_0_#1D4E89] space-y-4 z-10 my-auto">
-        <h2 class="font-display text-3xl font-bold leading-tight">
-          MAU BIKININ KADO UNIK INI?
-        </h2>
-        <ul class="text-xs font-extrabold space-y-2 text-left bg-[#F4F9FE] p-4 rounded-2xl border border-[#1D4E89]/25">
-          <li>✓ Custom Foto Kenangan &amp; Surat Ucapan</li>
-          <li>✓ Custom Lagu Favorit (Bisa Request Detik Mulai)</li>
-          <li>✓ Pilih Tema: Sky Blue / Butter Cream / Blush Berry</li>
-          <li>✓ Terima Jadi Link Siap Kirim (HP &amp; Laptop)</li>
-        </ul>
-        <div class="bg-[#1D4E89] text-[#FDFBF7] font-display text-lg py-3 rounded-full shadow-[0_5px_0_#102C4F]">
-          ORDER SEKARANG VIA DM 💌
+        <div class="flex flex-col items-center gap-3 my-auto z-10">
+          <!-- Screen 7 Mini Cake Card -->
+          <div class="bg-[#FDFBF7] border-2 border-[#1D4E89] rounded-2xl px-6 py-3 shadow-[4px_4px_0_#1D4E89] text-center">
+            <div class="text-sm leading-none mb-0.5">🕯️ 🕯️ 🕯️</div>
+            <div class="bg-[#8BB8E8] border-2 border-[#1D4E89] rounded-t-lg h-4 w-24 mx-auto"></div>
+            <div class="bg-[#FDFBF7] border-2 border-[#1D4E89] rounded-b-lg h-6 w-32 mx-auto text-[9px] font-display flex items-center justify-center">HAPPY BDAY!</div>
+          </div>
+
+          <!-- Screen 8 Real 2-Part Boarding Pass -->
+          <div class="w-full bg-[#FDFBF7] border-2 border-[#1D4E89] rounded-2xl overflow-hidden shadow-[5px_5px_0_#1D4E89]">
+            <div class="bg-[#1D4E89] text-white px-3 py-1.5 flex justify-between text-[9px] font-display tracking-wider">
+              <span>✈ BIRTHDAY AIRLINES • FIRST CLASS</span>
+              <span>BOARDING PASS</span>
+            </div>
+            <div class="grid grid-cols-12">
+              <div class="col-span-8 p-3 space-y-1.5">
+                <div class="flex justify-between items-center border-b border-dashed border-[#1D4E89] pb-1">
+                  <span class="font-display text-lg font-bold">HBD</span>
+                  <span class="text-xs">✈</span>
+                  <span class="font-display text-xs font-bold">THE BEST YEAR</span>
+                </div>
+                <div class="grid grid-cols-3 text-[9px] font-extrabold">
+                  <div><span class="opacity-60 block text-[7px]">PASSENGER</span>Aurel</div>
+                  <div><span class="opacity-60 block text-[7px]">FROM</span>Raka</div>
+                  <div><span class="opacity-60 block text-[7px]">SEAT</span>1A • 17 AUG</div>
+                </div>
+              </div>
+              <div class="col-span-4 border-l-2 border-dashed border-[#1D4E89] p-2.5 flex flex-col justify-between bg-black/[0.02]">
+                <span class="text-[8px] font-extrabold">STUB • 1A</span>
+                <div class="flex gap-[1.5px] h-6 items-stretch">
+                  <span class="w-0.5 bg-[#1D4E89]"></span><span class="w-1 bg-[#1D4E89]"></span>
+                  <span class="w-0.5 bg-[#1D4E89]"></span><span class="w-1.5 bg-[#1D4E89]"></span>
+                  <span class="w-0.5 bg-[#1D4E89]"></span><span class="w-1 bg-[#1D4E89]"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Theme Badges -->
+          <div class="flex gap-2">
+            <span class="px-3 py-1 rounded-full bg-[#8BB8E8] border-2 border-[#1D4E89] text-[9px] font-extrabold text-white">SKY BLUE</span>
+            <span class="px-3 py-1 rounded-full bg-[#F3C86A] border-2 border-[#7C4D25] text-[9px] font-extrabold text-[#523013]">BUTTER CREAM</span>
+            <span class="px-3 py-1 rounded-full bg-[#F09BB4] border-2 border-[#8E2A4A] text-[9px] font-extrabold text-white">BLUSH BERRY</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pb-3 px-2 z-10">
+          <span class="text-[10px] font-extrabold bg-[#FDFBF7] border-2 border-[#1D4E89] px-3 py-1 rounded-full">SLIDE 4/5 • LAYAR 7–8</span>
+          <span class="bg-[#1D4E89] text-[#FDFBF7] font-display text-xs px-4 py-1.5 rounded-full">ORDER VIA DM 💌</span>
         </div>
       </div>
+      <button onclick="downloadSlide('slide-4', 'ig-slide-4-finale.png', this)" class="px-5 py-2 rounded-full bg-[#FDFBF7] text-[#1D4E89] font-display text-xs tracking-wider shadow hover:scale-105 transition">
+        ⬇ Download Slide 4 (.png)
+      </button>
+    </div>
 
-      <div class="pb-3 z-10">
-        <span class="text-[11px] font-extrabold opacity-75">SLIDE 4/4 • SAVE &amp; SHARE</span>
+    <!-- SLIDE 5: CTA ORDER VIA DM -->
+    <div class="flex flex-col items-center gap-3">
+      <div id="slide-5" class="ig-slide gingham-bg relative rounded-2xl border-4 border-[#FDFBF7] shadow-2xl overflow-hidden flex flex-col justify-between p-6 text-center text-[#1D4E89]">
+        <div class="torn-edge-top absolute top-0 left-0 right-0"></div>
+        <div class="torn-edge-bottom absolute bottom-0 left-0 right-0"></div>
+
+        <div class="pt-4 z-10">
+          <span class="inline-block bg-[#FDFBF7] border-2 border-[#1D4E89] rounded-full px-3 py-0.5 text-[10px] font-extrabold tracking-widest">
+            OPEN CUSTOM ORDER ✦
+          </span>
+        </div>
+
+        <div class="bg-[#FDFBF7] border-2 border-[#1D4E89] rounded-3xl p-6 shadow-[6px_6px_0_#1D4E89] space-y-4 z-10 my-auto">
+          <h2 class="font-display text-3xl font-bold leading-tight">MAU BIKININ KADO UNIK INI?</h2>
+          <ul class="text-xs font-extrabold space-y-2 text-left bg-[#F4F9FE] p-4 rounded-2xl border border-[#1D4E89]/25">
+            <li>✓ Lengkap 8 Layar Interaktif (HP &amp; Laptop)</li>
+            <li>✓ Custom Foto Kenangan &amp; Surat Ucapan</li>
+            <li>✓ Custom Lagu Favorit (Bisa Request Detik Mulai)</li>
+            <li>✓ Pilih Tema: Sky Blue / Butter Cream / Blush Berry</li>
+          </ul>
+          <div class="bg-[#1D4E89] text-[#FDFBF7] font-display text-lg py-3 rounded-full shadow-[0_5px_0_#102C4F]">
+            ORDER SEKARANG VIA DM 💌
+          </div>
+        </div>
+
+        <div class="pb-3 z-10">
+          <span class="text-[11px] font-extrabold opacity-75">SLIDE 5/5 • SAVE &amp; SHARE</span>
+        </div>
       </div>
+      <button onclick="downloadSlide('slide-5', 'ig-slide-5-cta.png', this)" class="px-5 py-2 rounded-full bg-[#FDFBF7] text-[#1D4E89] font-display text-xs tracking-wider shadow hover:scale-105 transition">
+        ⬇ Download Slide 5 (.png)
+      </button>
     </div>
 
   </div>
 
+  <script src="config.js"></script>
+  <script>
+    // Hydrate all preview images from config.js
+    const photos = window.APP_CONFIG.photos;
+    document.querySelectorAll("[data-photo]").forEach((img) => {
+      const idx = parseInt(img.getAttribute("data-photo"), 10);
+      img.src = photos[idx % photos.length];
+    });
+
+    async function downloadSlide(slideId, filename, btn) {
+      const el = document.getElementById(slideId);
+      const originalText = btn.textContent;
+      btn.textContent = "Memproses PNG...";
+      btn.disabled = true;
+
+      try {
+        const canvas = await html2canvas(el, {
+          scale: 2.5, // 432x540 -> 1080x1350 exact IG Feed HD
+          useCORS: true,
+          allowTaint: false,
+          backgroundColor: null,
+        });
+        const link = document.createElement("a");
+        link.download = filename;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      } catch (err) {
+        alert("Gagal export gambar. Pastikan dibuka lewat http://localhost atau link Vercel.");
+      } finally {
+        btn.textContent = originalText;
+        btn.disabled = false;
+      }
+    }
+  </script>
 </body>
 </html>
