@@ -20,14 +20,14 @@ window.APP_CONFIG = {
   audioUrl: "assets/audio/dia & INDAHKUS - MALU MALU (Official Music Video).m4a",
   audioStartSeconds: 60,
 
-  // 6 Foto Kenangan (ganti dengan foto klien di assets/photos/)
+  // 6 Foto: 5 foto pasangan liburan + foto ke-5 (index 4) foto cewek sendiri untuk Layar 5
   photos: [
-    "https://picsum.photos/seed/bdaylove1/600/750",
-    "https://picsum.photos/seed/bdaylove2/600/750",
-    "https://picsum.photos/seed/bdaylove3/600/750",
-    "https://picsum.photos/seed/bdaylove4/600/750",
-    "https://picsum.photos/seed/bdaylove5/600/750",
-    "https://picsum.photos/seed/bdaylove6/600/750",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Happy_young_honeymoon_couple_having_fun_on_the_beach._Ocean%2C_tropical_vacation_on_Bali_island%2C_Indonesia._%2847955055743%29.jpg/960px-Happy_young_honeymoon_couple_having_fun_on_the_beach._Ocean%2C_tropical_vacation_on_Bali_island%2C_Indonesia._%2847955055743%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/d/de/Romantic_couple_during_a_bali_sunset_%287590461584%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/c/ca/Couple_on_the_beach_at_sunset-_Fort_Walton_Beach%2C_Florida_%289101316091%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/d/d0/Couples_on_the_beach_at_sunset-_Captiva_Island%2C_Florid_%289103803844%29.jpg",
+    "https://images.unsplash.com/photo-1489507423881-4df2d5eb5d06?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1759559584015-4600f0a0ec72?auto=format&fit=crop&w=800&q=80",
   ],
 
   presets: {
