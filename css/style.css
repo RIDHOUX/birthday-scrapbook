@@ -1,0 +1,227 @@
+/* 3 Signature Gingham Themes: sky, butter, berry */
+:root,
+body[data-theme="sky"] {
+  --bg-paper: #f4f9fe;
+  --plaid-line: rgba(145, 188, 232, 0.36);
+  --ink: #1d4e89;
+  --ink-dark: #102c4f;
+  --accent: #8bb8e8;
+  --torn-bg: #35659b;
+  --tape: rgba(139, 184, 232, 0.55);
+}
+
+body[data-theme="butter"] {
+  --bg-paper: #fffdf3;
+  --plaid-line: rgba(242, 206, 112, 0.36);
+  --ink: #7c4d25;
+  --ink-dark: #523013;
+  --accent: #f3c86a;
+  --torn-bg: #b87e3d;
+  --tape: rgba(243, 200, 106, 0.55);
+}
+
+body[data-theme="berry"] {
+  --bg-paper: #fff6f8;
+  --plaid-line: rgba(242, 162, 184, 0.34);
+  --ink: #8e2a4a;
+  --ink-dark: #59162b;
+  --accent: #f09bb4;
+  --torn-bg: #b54569;
+  --tape: rgba(240, 155, 180, 0.52);
+}
+
+.theme-ink { color: var(--ink); }
+.theme-bg-ink { background-color: var(--ink); }
+.theme-border-ink { border-color: var(--ink); }
+.theme-shadow { box-shadow: 0 5px 0 var(--ink-dark); }
+.theme-card-shadow { box-shadow: 6px 6px 0 var(--ink); }
+
+/* Gingham Background + Scattered Confetti Dots */
+.gingham-bg {
+  background-color: var(--bg-paper);
+  color: var(--ink);
+  background-image:
+    radial-gradient(var(--accent) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, var(--plaid-line) 50%, transparent 50%),
+    linear-gradient(var(--plaid-line) 50%, transparent 50%);
+  background-size: 92px 92px, 46px 46px, 46px 46px;
+  background-position: 14px 18px, 0 0, 0 0;
+}
+
+/* Scrapbook Die-Cut Sticker Shadow */
+.sticker-cutout {
+  filter: drop-shadow(0 0 1px #fdfbf7) drop-shadow(0 0 2px #fdfbf7) drop-shadow(3px 4px 0 rgba(16, 44, 79, 0.22));
+}
+
+.gingham-frame {
+  background-color: var(--bg-paper);
+  background-image:
+    linear-gradient(90deg, var(--plaid-line) 50%, transparent 50%),
+    linear-gradient(var(--plaid-line) 50%, transparent 50%);
+  background-size: 20px 20px;
+}
+
+/* Torn Paper Edges */
+.torn-edge-top,
+.torn-edge-bottom {
+  background-color: var(--torn-bg);
+  background-image:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.14) 50%, transparent 50%),
+    linear-gradient(rgba(255, 255, 255, 0.14) 50%, transparent 50%);
+  background-size: 26px 26px;
+}
+.torn-edge-top {
+  height: 22px;
+  clip-path: polygon(
+    0% 0%, 100% 0%, 100% 50%, 95% 78%, 89% 40%, 82% 80%, 75% 45%,
+    68% 85%, 61% 42%, 54% 75%, 48% 38%, 41% 78%, 35% 45%, 28% 82%,
+    22% 42%, 16% 75%, 10% 40%, 5% 80%, 0% 45%
+  );
+}
+.torn-edge-bottom {
+  height: 24px;
+  clip-path: polygon(
+    0% 55%, 5% 20%, 10% 60%, 16% 25%, 22% 58%, 28% 18%, 35% 55%,
+    41% 22%, 48% 62%, 54% 25%, 61% 58%, 68% 15%, 75% 55%, 82% 22%,
+    89% 60%, 95% 25%, 100% 50%, 100% 100%, 0% 100%
+  );
+}
+
+/* Washi Tape Sticker */
+.washi-tape {
+  position: absolute;
+  width: 78px;
+  height: 22px;
+  background-color: var(--tape);
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 6px,
+    rgba(255, 255, 255, 0.35) 6px,
+    rgba(255, 255, 255, 0.35) 12px
+  );
+  border-left: 2px dashed rgba(255, 255, 255, 0.6);
+  border-right: 2px dashed rgba(255, 255, 255, 0.6);
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Perforated Postage Stamp */
+.postage-stamp {
+  background: #fdfbf7;
+  border: 2px dashed var(--ink);
+  box-shadow: 3px 3px 0 var(--accent);
+}
+
+/* Bouncy Interactive Stickers */
+.sticker-bounce {
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.sticker-bounce:hover,
+.sticker-bounce:active {
+  transform: scale(1.18) rotate(-6deg);
+}
+
+/* Screen Transitions */
+.screen { transition: opacity 0.35s ease, transform 0.35s ease; }
+.screen.hidden { display: none; }
+.screen.active {
+  display: flex;
+  animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.doodle-float { animation: floatY 3.2s infinite ease-in-out alternate; }
+.doodle-float-delay { animation: floatY 3.6s infinite 0.5s ease-in-out alternate; }
+@keyframes floatY {
+  0% { transform: translateY(0px) rotate(-2deg); }
+  100% { transform: translateY(-8px) rotate(3deg); }
+}
+
+/* Audio Bars */
+.bar { height: 4px; transition: height 0.2s ease; background-color: var(--ink); }
+.playing .bar:nth-child(1) { animation: eq 0.7s infinite ease-in-out; }
+.playing .bar:nth-child(2) { animation: eq 0.55s infinite 0.15s ease-in-out; }
+.playing .bar:nth-child(3) { animation: eq 0.8s infinite 0.3s ease-in-out; }
+@keyframes eq {
+  0%, 100% { height: 4px; }
+  50% { height: 12px; }
+}
+
+/* Scrapbook Doodle Cake Candles */
+.doodle-candle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+.doodle-flame {
+  width: 14px;
+  height: 22px;
+  margin-bottom: 3px;
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  background: radial-gradient(circle at 50% 70%, #fff7cc 0%, #ffb703 55%, #fb8500 100%);
+  border: 2px solid var(--ink);
+  animation: flicker 0.75s infinite alternate ease-in-out;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+@keyframes flicker {
+  0% { transform: scale(1) rotate(-3deg); }
+  100% { transform: scale(1.08) rotate(3deg); }
+}
+.doodle-candle.blown .doodle-flame {
+  opacity: 0;
+  transform: scale(0.2);
+  animation: none;
+}
+.doodle-candle-stick {
+  width: 12px;
+  height: 38px;
+  border: 2px solid var(--ink);
+  border-radius: 4px 4px 0 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    #fdfbf7,
+    #fdfbf7 5px,
+    var(--accent) 5px,
+    var(--accent) 10px
+  );
+}
+
+/* Real-life Airline Boarding Pass Perforation (Mobile & Laptop) */
+.boarding-pass-divider {
+  position: relative;
+}
+.boarding-pass-divider::before,
+.boarding-pass-divider::after {
+  content: "";
+  position: absolute;
+  left: -12px;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background-color: var(--bg-paper);
+  border: 2px solid var(--ink);
+  z-index: 10;
+}
+.boarding-pass-divider::before { top: -13px; }
+.boarding-pass-divider::after { bottom: -13px; }
+
+/* Scrapbook Photo Corner Mounts */
+.photo-corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: var(--ink);
+  opacity: 0.85;
+  z-index: 15;
+  pointer-events: none;
+}
+.photo-corner.tl { top: -4px; left: -4px; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.photo-corner.tr { top: -4px; right: -4px; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.photo-corner.bl { bottom: -4px; left: -4px; clip-path: polygon(0 0, 0 100%, 100% 100%); }
+.photo-corner.br { bottom: -4px; right: -4px; clip-path: polygon(100% 0, 0 100%, 100% 100%); }

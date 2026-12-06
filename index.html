@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Hey You've Got A Message!</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ["'Fredoka'", "cursive", "sans-serif"],
+            sans: ["'Nunito'", "system-ui", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-theme="sky" class="gingham-bg font-sans antialiased min-h-screen w-full overflow-x-hidden flex flex-col justify-center">
+
+  <!-- Confetti & Sparkle FX Canvas -->
+  <canvas id="fx-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- Full-Width Torn Paper Top & Bottom Borders -->
+  <div class="torn-edge-top fixed top-0 left-0 right-0 pointer-events-none z-20"></div>
+  <div class="torn-edge-bottom fixed bottom-0 left-0 right-0 pointer-events-none z-20"></div>
+
+  <!-- Rich Scattered Scrapbook Stickers Layer (Desktop & Mobile Edges) -->
+  <div class="fixed inset-0 pointer-events-none z-10 overflow-hidden select-none">
+    <!-- Top-Left Ribbon Bow & BDAY VIBES Tag -->
+    <div class="sticker-cutout doodle-float absolute top-20 left-3 sm:left-10 -rotate-12 flex flex-col items-center gap-1">
+      <svg class="w-12 h-9 sm:w-16 sm:h-12" viewBox="0 0 64 44">
+        <path d="M32 22 C18 6, 4 10, 8 24 C10 32, 22 30, 32 22 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2.5"/>
+        <path d="M32 22 C46 6, 60 10, 56 24 C54 32, 42 30, 32 22 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2.5"/>
+        <circle cx="32" cy="22" r="6" fill="#FDFBF7" stroke="var(--ink)" stroke-width="2.5"/>
+      </svg>
+      <span class="hidden sm:inline-block bg-[#FDFBF7] border-2 theme-border-ink rounded-full px-2.5 py-0.5 text-[10px] font-extrabold tracking-widest">BDAY VIBES!</span>
+    </div>
+
+    <!-- Top-Right Twin Hearts & Sparkles -->
+    <div class="sticker-cutout doodle-float-delay absolute top-20 right-3 sm:right-10 rotate-12 flex items-center gap-1">
+      <svg class="w-11 h-11 sm:w-14 sm:h-14" viewBox="0 0 56 56">
+        <path d="M22 44S6 32 6 19a9 9 0 0 1 16-5 9 9 0 0 1 16 5c0 13-16 25-16 25z" fill="var(--accent)" stroke="#FDFBF7" stroke-width="3"/>
+        <path d="M40 24S31 17 31 10a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 7-9 14-9 14z" fill="var(--ink)" stroke="#FDFBF7" stroke-width="2.5"/>
+      </svg>
+    </div>
+
+    <!-- Mid-Left Vinyl / Music Note Sticker (hidden on tiny screens) -->
+    <div class="hidden md:flex sticker-cutout doodle-float-delay absolute top-1/2 -translate-y-1/2 left-8 -rotate-6 flex-col items-center">
+      <svg class="w-16 h-16" viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="26" fill="var(--ink)" stroke="#FDFBF7" stroke-width="3"/>
+        <circle cx="32" cy="32" r="16" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+        <circle cx="32" cy="32" r="8" fill="var(--accent)" stroke="#FDFBF7" stroke-width="2"/>
+        <circle cx="32" cy="32" r="2.5" fill="var(--ink)"/>
+      </svg>
+      <span class="mt-1 bg-[#FDFBF7] border-2 theme-border-ink rounded-md px-2 py-0.5 text-[9px] font-extrabold tracking-wider">NOW PLAYING ♪</span>
+    </div>
+
+    <!-- Mid-Right Retro Camera & Star Sticker -->
+    <div class="hidden md:flex sticker-cutout doodle-float absolute top-1/2 -translate-y-1/2 right-8 rotate-6 flex-col items-center">
+      <svg class="w-16 h-14" viewBox="0 0 64 52">
+        <rect x="6" y="12" width="52" height="34" rx="8" fill="#FDFBF7" stroke="var(--ink)" stroke-width="3"/>
+        <rect x="20" y="5" width="24" height="9" rx="3" fill="var(--accent)" stroke="var(--ink)" stroke-width="2.5"/>
+        <circle cx="32" cy="29" r="10" fill="var(--accent)" stroke="var(--ink)" stroke-width="2.5"/>
+        <circle cx="32" cy="29" r="4" fill="#FDFBF7"/>
+        <circle cx="48" cy="20" r="2.5" fill="var(--ink)"/>
+      </svg>
+      <span class="mt-1 bg-[#FDFBF7] border-2 theme-border-ink rounded-full px-2.5 py-0.5 text-[9px] font-extrabold tracking-wider">SNAP! ✦</span>
+    </div>
+
+    <!-- Bottom-Left Paperclip & 100% LOVE Stamp -->
+    <div class="sticker-cutout doodle-float absolute bottom-10 left-4 sm:left-12 -rotate-6 flex items-center gap-2">
+      <div class="bg-[#FDFBF7] border-2 theme-border-ink rounded-full px-3 py-1 text-[10px] font-extrabold tracking-widest shadow-sm">
+        ♥ 100% LOVE
+      </div>
+    </div>
+
+    <!-- Bottom-Right Flower & Bunny Peek -->
+    <div class="sticker-cutout doodle-float-delay absolute bottom-10 right-4 sm:right-12 rotate-6 flex items-end gap-1.5">
+      <svg class="w-10 h-10 sm:w-12 sm:h-12" viewBox="0 0 80 80">
+        <circle cx="40" cy="20" r="13" fill="var(--accent)"/>
+        <circle cx="58" cy="34" r="13" fill="var(--accent)"/>
+        <circle cx="50" cy="54" r="13" fill="var(--accent)"/>
+        <circle cx="30" cy="54" r="13" fill="var(--accent)"/>
+        <circle cx="22" cy="34" r="13" fill="var(--accent)"/>
+        <circle cx="40" cy="38" r="11" fill="#FDFBF7" stroke="var(--ink)" stroke-width="2.5"/>
+      </svg>
+      <div class="hidden sm:block bg-[#FDFBF7] border-2 theme-border-ink rounded-full px-2.5 py-1 text-[10px] font-extrabold tracking-widest">
+        SO CUTE! ★
+      </div>
+    </div>
+  </div>
+
+  <!-- Demo Theme Switcher (Top-Left) -->
+  <div id="theme-switcher" class="hidden fixed top-7 left-5 z-40 items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/95 border-2 theme-border-ink shadow-md">
+    <button type="button" data-theme-btn="sky" title="Sky Blue" class="w-4 h-4 rounded-full bg-[#8BB8E8] border border-black/20 hover:scale-110 transition"></button>
+    <button type="button" data-theme-btn="butter" title="Butter Cream" class="w-4 h-4 rounded-full bg-[#F3C86A] border border-black/20 hover:scale-110 transition"></button>
+    <button type="button" data-theme-btn="berry" title="Blush Berry" class="w-4 h-4 rounded-full bg-[#F09BB4] border border-black/20 hover:scale-110 transition"></button>
+  </div>
+
+  <!-- Floating Music Toggle (Top-Right) -->
+  <button id="audio-toggle" type="button" aria-label="Toggle Musik"
+    class="hidden fixed top-7 right-5 z-40 items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 border-2 theme-border-ink text-xs font-bold theme-ink shadow-md hover:scale-105 active:scale-95 transition">
+    <span id="audio-bars" class="flex items-end gap-0.5 h-3">
+      <span class="bar w-0.5 rounded-full"></span>
+      <span class="bar w-0.5 rounded-full"></span>
+      <span class="bar w-0.5 rounded-full"></span>
+    </span>
+    <span id="audio-label">MUSIC</span>
+  </button>
+
+  <!-- Lightbox Modal for Collage Photos -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm items-center justify-center p-6">
+    <div class="relative bg-[#FDFBF7] p-3 pb-6 rounded-2xl border-2 theme-border-ink theme-card-shadow max-w-sm w-full">
+      <div class="washi-tape -top-3 left-1/2 -translate-x-1/2 -rotate-2"></div>
+      <img id="lightbox-img" src="" alt="Zoomed Memory" class="w-full aspect-[4/5] object-cover rounded-xl border border-black/15" />
+      <button id="lightbox-close" type="button" class="mt-4 w-full py-2 rounded-full theme-bg-ink text-[#FDFBF7] font-display text-sm tracking-wider">
+        CLOSE ✕
+      </button>
+    </div>
+  </div>
+
+  <!-- Full-Screen Scrapbook Container -->
+  <main class="relative z-10 w-full max-w-5xl mx-auto min-h-screen flex flex-col justify-center px-4 sm:px-14 py-10 sm:py-16">
+
+    <!-- SCREEN 1: POSTCARD INVITATION -->
+    <section id="screen-1" class="screen active relative flex flex-col items-center justify-center text-center">
+      <div class="relative w-full max-w-xl bg-[#FDFBF7]/90 border-2 theme-border-ink rounded-3xl p-7 sm:p-10 theme-card-shadow">
+        <div class="washi-tape -top-3 left-8 -rotate-6"></div>
+        <div class="washi-tape -bottom-3 right-8 rotate-3"></div>
+
+        <!-- Postage Stamp Top-Right -->
+        <div class="postage-stamp sticker-bounce absolute top-4 right-4 sm:top-6 sm:right-6 w-16 h-20 rounded-md flex flex-col items-center justify-center p-1 rotate-3">
+          <span class="text-[9px] font-extrabold tracking-widest uppercase">BIRTHDAY</span>
+          <span class="text-xl my-0.5">★</span>
+          <span id="s1-stamp-date" class="text-[10px] font-bold">17 AUG</span>
+        </div>
+
+        <span class="inline-block text-[10px] font-extrabold tracking-[0.25em] uppercase px-3 py-1 rounded-full border theme-border-ink mb-4">
+          SPECIAL DELIVERY
+        </span>
+
+        <h1 id="s1-title" class="font-display text-3xl sm:text-5xl font-bold theme-ink tracking-wide leading-tight drop-shadow-[0_2px_0_#FDFBF7] mb-7 pr-10 sm:pr-0">
+          HEY YOU'VE GOT A MESSAGE!
+        </h1>
+
+        <button id="s1-btn" type="button" class="inline-flex items-center gap-2 px-8 py-3 rounded-full theme-bg-ink text-[#FDFBF7] font-display text-lg tracking-wider theme-shadow hover:translate-y-0.5 active:translate-y-1 transition">
+          <span id="s1-btn-text">OPEN POSTCARD</span>
+          <span>✉</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: SURPRISE CHECK -->
+    <section id="screen-2" class="screen hidden relative flex-col items-center justify-center text-center">
+      <svg class="doodle-float sticker-bounce w-16 h-16 mb-3" viewBox="0 0 80 80">
+        <circle cx="40" cy="20" r="13" fill="var(--accent)"/>
+        <circle cx="58" cy="34" r="13" fill="var(--accent)"/>
+        <circle cx="50" cy="54" r="13" fill="var(--accent)"/>
+        <circle cx="30" cy="54" r="13" fill="var(--accent)"/>
+        <circle cx="22" cy="34" r="13" fill="var(--accent)"/>
+        <circle cx="40" cy="38" r="11" fill="#FDFBF7" stroke="var(--ink)" stroke-width="2.5"/>
+      </svg>
+
+      <h2 id="s2-title" class="font-display text-3xl sm:text-5xl font-bold theme-ink leading-snug max-w-lg drop-shadow-[0_2px_0_#FDFBF7] mb-7">
+        ARE YOU READY FOR A SURPRISE?
+      </h2>
+
+      <button id="s2-btn" type="button" class="px-10 py-3 rounded-full theme-bg-ink text-[#FDFBF7] font-display text-lg tracking-widest theme-shadow active:translate-y-1 transition">
+        YES, SHOW ME!
+      </button>
+    </section>
+
+    <!-- SCREEN 3: RETRO OS WINDOW + INTERACTIVE 3-PHOTO STRIP -->
+    <section id="screen-3" class="screen hidden flex-col items-center justify-center">
+      <div class="w-full grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-8 items-center">
+        <div class="sm:col-span-6 relative">
+          <div class="washi-tape -top-3 left-10 -rotate-3"></div>
+          <div class="photo-corner tl"></div><div class="photo-corner br"></div>
+          <div class="rounded-xl border-2 theme-border-ink bg-[#FDFBF7] theme-card-shadow overflow-hidden">
+            <div style="background-color: var(--accent);" class="border-b-2 theme-border-ink px-3 py-1 flex items-center justify-between">
+              <span class="text-[10px] font-extrabold text-white tracking-wider">MEMORY.EXE</span>
+              <div class="flex gap-1">
+                <span class="w-2.5 h-2.5 rounded-sm bg-white border theme-border-ink"></span>
+                <span class="w-2.5 h-2.5 rounded-sm bg-white border theme-border-ink"></span>
+                <span class="w-2.5 h-2.5 rounded-sm bg-[#E87A90] border theme-border-ink"></span>
+              </div>
+            </div>
+            <div class="p-2">
+              <img id="s3-hero-photo" src="" alt="Birthday Memory" class="w-full h-44 sm:h-auto sm:aspect-[4/3] object-cover rounded border border-black/15 transition-opacity duration-200" />
+            </div>
+          </div>
+        </div>
+
+        <div class="sm:col-span-6 flex flex-col items-center text-center">
+          <p class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-widest opacity-75 mb-1.5">Ketuk foto di bawah untuk mengganti layar &darr;</p>
+          <div class="w-full theme-bg-ink p-2 sm:p-3 rounded-2xl border-2 theme-border-ink grid grid-cols-3 gap-2 sm:gap-3 mb-3.5 sm:mb-5 theme-card-shadow">
+            <button type="button" data-s3-thumb="0" class="s3-thumb group aspect-square overflow-hidden rounded-lg bg-white border-2 border-white ring-2 ring-transparent hover:scale-105 active:scale-95 transition">
+              <img id="s3-strip-1" src="" alt="" class="w-full h-full object-cover" />
+            </button>
+            <button type="button" data-s3-thumb="1" class="s3-thumb group aspect-square overflow-hidden rounded-lg bg-white border-2 border-white ring-2 ring-transparent hover:scale-105 active:scale-95 transition">
+              <img id="s3-strip-2" src="" alt="" class="w-full h-full object-cover" />
+            </button>
+            <button type="button" data-s3-thumb="2" class="s3-thumb group aspect-square overflow-hidden rounded-lg bg-white border-2 border-white ring-2 ring-transparent hover:scale-105 active:scale-95 transition">
+              <img id="s3-strip-3" src="" alt="" class="w-full h-full object-cover" />
+            </button>
+          </div>
+
+          <h2 id="s3-headline" class="font-display text-2xl sm:text-4xl font-bold theme-ink leading-tight drop-shadow-[0_2px_0_#FDFBF7] mb-3.5 sm:mb-5">
+            HAPPY BIRTHDAY MY LOVE!
+          </h2>
+
+          <button id="s3-next-btn" type="button" class="px-8 py-2.5 rounded-full theme-bg-ink text-[#FDFBF7] font-display text-sm tracking-widest theme-shadow active:translate-y-0.5 transition">
+            NEXT &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: REALISTIC INSTANT CAMERA + COMPACT MOBILE STRIP + LETTER -->
+    <section id="screen-4" class="screen hidden flex-col items-center justify-center">
+      <div class="w-full grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-8 items-center">
+        <!-- Camera top + vertical 3-photo strip ejecting downward on both mobile and laptop -->
+        <div class="sm:col-span-5 flex flex-col items-center justify-center relative">
+          <div class="relative z-20 -mb-2 sm:-mb-3 shrink-0 sticker-cutout">
+            <svg class="w-44 sm:w-64 h-auto" viewBox="0 0 240 130">
+              <rect x="30" y="6" width="30" height="12" rx="4" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/>
+              <rect x="18" y="16" width="204" height="96" rx="18" fill="#FDFBF7" stroke="var(--ink)" stroke-width="3.5"/>
+              <rect x="20" y="62" width="200" height="14" fill="var(--accent)" opacity="0.75"/>
+              <rect x="34" y="28" width="38" height="22" rx="5" fill="var(--ink)"/>
+              <rect x="170" y="28" width="36" height="22" rx="5" fill="#DCEAF7" stroke="var(--ink)" stroke-width="2.5"/>
+              <circle cx="48" cy="39" r="5" fill="#FDFBF7" opacity="0.6"/>
+              <circle cx="120" cy="64" r="32" fill="#FDFBF7" stroke="var(--ink)" stroke-width="3.5"/>
+              <circle cx="120" cy="64" r="23" fill="var(--ink)"/>
+              <circle cx="120" cy="64" r="13" fill="var(--accent)" stroke="#FDFBF7" stroke-width="2"/>
+              <circle cx="114" cy="58" r="4" fill="#FDFBF7" opacity="0.85"/>
+              <rect x="44" y="102" width="152" height="12" rx="4" fill="var(--ink)"/>
+            </svg>
+          </div>
+          <div class="relative z-10 w-36 sm:w-56 theme-bg-ink border-2 theme-border-ink rounded-b-2xl p-2 sm:p-3 pt-3 sm:pt-4 grid grid-cols-1 gap-1.5 sm:gap-2.5 theme-card-shadow">
+            <img id="s4-strip-1" src="" alt="" class="w-full aspect-[16/9] sm:aspect-[4/3] object-cover rounded bg-white border border-white/40" />
+            <img id="s4-strip-2" src="" alt="" class="w-full aspect-[16/9] sm:aspect-[4/3] object-cover rounded bg-white border border-white/40" />
+            <img id="s4-strip-3" src="" alt="" class="w-full aspect-[16/9] sm:aspect-[4/3] object-cover rounded bg-white border border-white/40" />
+          </div>
+        </div>
+
+        <div class="sm:col-span-7 relative bg-[#FDFBF7]/95 border-2 theme-border-ink rounded-2xl p-4 sm:p-8 theme-card-shadow text-left">
+          <div class="washi-tape -top-3 right-8 rotate-3"></div>
+          <svg class="w-7 h-10 sm:w-8 sm:h-12 absolute -top-4 sm:-top-5 left-5 sm:left-6 -rotate-12 pointer-events-none" viewBox="0 0 32 52" fill="none" stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round">
+            <path d="M10 16 V38 A6 6 0 0 0 22 38 V12 A8 8 0 0 0 6 12 V34"/>
+          </svg>
+          <h3 id="s4-letter-heading" class="font-display text-xl sm:text-3xl font-bold theme-ink tracking-wide mb-2 sm:mb-3 text-center">FOR YOU</h3>
+          <div id="s4-letter-body" class="text-[11px] sm:text-sm font-bold leading-relaxed space-y-2 sm:space-y-3 uppercase tracking-wide"></div>
+          <div class="mt-4 sm:mt-5 flex justify-end">
+            <button id="s4-next-btn" type="button" class="px-7 py-2 rounded-full theme-bg-ink text-[#FDFBF7] font-display text-sm tracking-widest theme-shadow active:translate-y-0.5 transition">
+              NEXT &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: GINGHAM POLAROID + INTERACTIVE HEART BURST -->
+    <section id="screen-5" class="screen hidden flex-col items-center justify-center">
+      <div class="w-full grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-8 items-center">
+        <div class="sm:col-span-5 flex flex-col items-center">
+          <div class="relative p-3 sm:p-4 rounded-2xl gingham-frame border-2 theme-border-ink theme-card-shadow">
+            <div class="washi-tape -top-3 left-1/2 -translate-x-1/2 -rotate-2"></div>
+            <div class="photo-corner tl"></div><div class="photo-corner br"></div>
+            <img id="s5-photo" src="" alt="Favorite Pic" class="w-40 h-44 sm:w-64 sm:h-72 object-cover rounded-xl border border-black/15" />
+            <button id="s5-heart-btn" type="button" aria-label="Kirim Love"
+              class="sticker-bounce w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#FDFBF7] border-2 theme-border-ink flex items-center justify-center mx-auto -mt-5 relative z-20 shadow-md hover:scale-110 active:scale-90 transition">
+              <span class="text-base sm:text-lg leading-none text-[#E6396B]">♥</span>
+            </button>
+          </div>
+          <span class="mt-2 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider opacity-75">Tap tombol ♥ di foto!</span>
+        </div>
+
+        <div class="sm:col-span-7 text-center sm:text-left space-y-3 sm:space-y-4">
+          <div id="s5-quotes" class="text-xs sm:text-base font-bold leading-relaxed space-y-2.5 sm:space-y-3 bg-[#FDFBF7]/90 rounded-2xl p-4 sm:p-6 border-2 theme-border-ink theme-card-shadow"></div>
+
+          <div class="flex items-center justify-between pt-1">
+            <div class="flex items-end gap-1.5 sticker-bounce">
+              <svg class="w-7 h-9 sm:w-8 sm:h-10" viewBox="0 0 32 40" fill="var(--accent)">
+                <ellipse cx="11" cy="10" rx="3.5" ry="9"/><ellipse cx="21" cy="10" rx="3.5" ry="9"/><circle cx="16" cy="26" r="10"/>
+              </svg>
+              <svg class="w-5 h-7 sm:w-6 sm:h-8" viewBox="0 0 32 40" fill="var(--accent)">
+                <ellipse cx="11" cy="10" rx="3.5" ry="9"/><ellipse cx="21" cy="10" rx="3.5" ry="9"/><circle cx="16" cy="26" r="10"/>
+              </svg>
+            </div>
+
+            <button id="s5-next-btn" type="button" class="px-7 py-2.5 rounded-full theme-bg-ink text-[#FDFBF7] font-display text-xs sm:text-sm tracking-widest theme-shadow active:translate-y-0.5 transition">
+              OUR FAVE MOMENTS &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 6: 6-PHOTO COLLAGE GRID (CLICK TO ZOOM) -->
+    <section id="screen-6" class="screen hidden flex-col items-center justify-center text-center">
+      <div class="flex items-center justify-center gap-2 mb-2">
+        <span class="text-lg">♡</span>
+        <h2 id="s6-title" class="font-display text-2xl sm:text-4xl font-bold theme-ink drop-shadow-[0_2px_0_#FDFBF7]">
+          OUR FAVORITE MOMENTS
+        </h2>
+        <span class="text-lg">♡</span>
+      </div>
+      <p class="text-xs font-bold opacity-75 mb-4">Ketuk foto mana saja untuk memperbesar</p>
+
+      <div id="s6-grid" class="w-full max-w-3xl grid grid-cols-3 gap-3 sm:gap-4 bg-[#FDFBF7]/90 p-3 sm:p-4 rounded-2xl border-2 theme-border-ink theme-card-shadow mb-6">
+        <!-- 6 clickable photos injected by app.js -->
+      </div>
+
+      <button id="s6-next-btn" type="button" class="px-8 py-2.5 rounded-full theme-bg-ink text-[#FDFBF7] font-display text-sm tracking-widest theme-shadow active:translate-y-0.5 transition">
+        NEXT &rarr;
+      </button>
+    </section>
+
+    <!-- SCREEN 7: SCRAPBOOK DOODLE CAKE -->
+    <section id="screen-7" class="screen hidden flex-col items-center justify-center text-center">
+      <h2 id="s7-title" class="font-display text-3xl sm:text-4xl font-bold theme-ink drop-shadow-[0_2px_0_#FDFBF7] mb-2">
+        MAKE A WISH & BLOW THE CANDLES!
+      </h2>
+      <p id="s7-hint" class="text-xs sm:text-sm font-bold opacity-80 mb-6">Ketuk semua lilinnya buat nyalain confetti!</p>
+
+      <!-- Cute Hand-Drawn Scrapbook Cake -->
+      <div class="relative flex flex-col items-center bg-[#FDFBF7]/90 border-2 theme-border-ink rounded-3xl px-10 py-8 theme-card-shadow">
+        <div class="washi-tape -top-3 left-1/2 -translate-x-1/2 rotate-2"></div>
+
+        <!-- 3 Doodle Candles -->
+        <div class="flex items-end gap-5 -mb-0.5 z-10">
+          <div class="doodle-candle" data-candle="0"><div class="doodle-flame"></div><div class="doodle-candle-stick"></div></div>
+          <div class="doodle-candle" data-candle="1"><div class="doodle-flame"></div><div class="doodle-candle-stick" style="height:46px"></div></div>
+          <div class="doodle-candle" data-candle="2"><div class="doodle-flame"></div><div class="doodle-candle-stick"></div></div>
+        </div>
+
+        <!-- Top Cake Tier -->
+        <div style="background-color: var(--accent);" class="w-36 h-12 rounded-t-2xl border-2 theme-border-ink relative overflow-hidden">
+          <div class="h-3.5 bg-[#FDFBF7] border-b-2 theme-border-ink rounded-b-lg"></div>
+        </div>
+        <!-- Bottom Cake Tier -->
+        <div class="w-52 h-16 bg-[#FDFBF7] rounded-t-xl rounded-b-2xl border-2 theme-border-ink flex items-center justify-center relative">
+          <span class="font-display text-sm font-bold tracking-widest">HAPPY BDAY!</span>
+        </div>
+        <!-- Plate -->
+        <div class="w-60 h-3 rounded-full theme-bg-ink mt-1"></div>
+      </div>
+
+      <p id="s7-status" class="mt-4 text-xs font-extrabold min-h-[1rem]"></p>
+
+      <button id="s7-next-btn" type="button" class="hidden mt-3 px-9 py-3 rounded-full theme-bg-ink text-[#FDFBF7] font-display text-base tracking-widest theme-shadow active:translate-y-0.5 transition">
+        OPEN FINAL PASS &rarr;
+      </button>
+    </section>
+
+    <!-- SCREEN 8: REAL-LIFE AIRLINE BIRTHDAY BOARDING PASS FINALE -->
+    <section id="screen-8" class="screen hidden flex-col items-center justify-center text-center">
+      <div class="relative w-full max-w-2xl bg-[#FDFBF7] border-2 theme-border-ink rounded-2xl sm:rounded-3xl overflow-hidden theme-card-shadow text-left">
+        <!-- Airline Top Bar -->
+        <div class="theme-bg-ink text-[#FDFBF7] px-3.5 sm:px-6 py-2 sm:py-3 flex items-center justify-between">
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <span class="text-xs sm:text-base">✈</span>
+            <span class="font-display text-[11px] sm:text-base tracking-wider sm:tracking-widest">BIRTHDAY AIRLINES • FIRST CLASS</span>
+          </div>
+          <span class="text-[8px] sm:text-[10px] font-extrabold tracking-[0.15em] sm:tracking-[0.2em] px-2 py-0.5 rounded-full bg-white/15">BOARDING PASS</span>
+        </div>
+
+        <!-- Always Horizontal 2-Column Real Ticket Layout (Mobile & Laptop) -->
+        <div class="grid grid-cols-12">
+          <!-- Main Ticket Left -->
+          <div class="col-span-8 p-3 sm:p-6 space-y-2.5 sm:space-y-5">
+            <!-- Route Row -->
+            <div class="flex items-center justify-between border-b-2 border-dashed theme-border-ink pb-2 sm:pb-4">
+              <div>
+                <span class="block text-[8px] sm:text-[10px] font-extrabold opacity-60 tracking-widest">ORIGIN</span>
+                <span class="font-display text-xl sm:text-4xl font-bold">HBD</span>
+              </div>
+              <div class="flex-1 px-2 sm:px-4 flex items-center justify-center gap-1 sm:gap-2 opacity-75">
+                <span class="h-0.5 flex-1 border-t-2 border-dashed theme-border-ink"></span>
+                <span class="text-sm sm:text-xl">✈</span>
+                <span class="h-0.5 flex-1 border-t-2 border-dashed theme-border-ink"></span>
+              </div>
+              <div class="text-right">
+                <span class="block text-[8px] sm:text-[10px] font-extrabold opacity-60 tracking-widest">DESTINATION</span>
+                <span id="s8-dest" class="font-display text-xs sm:text-2xl font-bold leading-tight block">LOVE</span>
+              </div>
+            </div>
+
+            <!-- Passenger & Flight Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4">
+              <div>
+                <span class="block text-[8px] sm:text-[10px] font-extrabold opacity-60 tracking-widest">PASSENGER</span>
+                <span id="s8-passenger" class="font-display text-xs sm:text-lg font-bold">Aurel</span>
+              </div>
+              <div>
+                <span class="block text-[8px] sm:text-[10px] font-extrabold opacity-60 tracking-widest">FROM</span>
+                <span id="s8-sender" class="font-display text-xs sm:text-lg font-bold">Raka</span>
+              </div>
+              <div>
+                <span class="block text-[8px] sm:text-[10px] font-extrabold opacity-60 tracking-widest">SEAT</span>
+                <span class="font-display text-xs sm:text-lg font-bold">1A</span>
+              </div>
+              <div>
+                <span class="block text-[8px] sm:text-[10px] font-extrabold opacity-60 tracking-widest">DATE</span>
+                <span id="s8-date" class="font-display text-xs sm:text-lg font-bold">17 AUG</span>
+              </div>
+            </div>
+
+            <div style="background-color: var(--accent);" class="rounded-lg sm:rounded-xl px-2.5 sm:px-4 py-1.5 sm:py-2 border border-black/15 flex items-center justify-between gap-1">
+              <h2 id="s8-title" class="font-display text-[11px] sm:text-lg font-bold text-[#FDFBF7] drop-shadow-sm truncate">YEY! HAPPY BIRTHDAY LOVE!</h2>
+              <span class="text-[9px] sm:text-xs font-extrabold text-[#FDFBF7] shrink-0">★ VIP</span>
+            </div>
+          </div>
+
+          <!-- Tear-off Right Stub -->
+          <div class="boarding-pass-divider col-span-4 border-l-2 border-dashed theme-border-ink p-2.5 sm:p-5 bg-black/[0.02] flex flex-col justify-between gap-2">
+            <div class="space-y-1.5 sm:space-y-2">
+              <span class="block text-[8px] sm:text-[10px] font-extrabold opacity-60 tracking-wider">STUB</span>
+              <div>
+                <span class="block text-[8px] sm:text-[9px] font-bold opacity-60">PASSENGER</span>
+                <span id="s8-stub-passenger" class="font-display text-xs sm:text-base font-bold truncate block">Aurel</span>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                <div>
+                  <span class="block text-[8px] sm:text-[9px] font-bold opacity-60">FLIGHT</span>
+                  <span class="font-display text-[11px] sm:text-sm font-bold">HBD-2026</span>
+                </div>
+                <div class="sm:text-right">
+                  <span class="block text-[8px] sm:text-[9px] font-bold opacity-60">SEAT</span>
+                  <span class="font-display text-[11px] sm:text-sm font-bold">1A</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Realistic Barcode -->
+            <div class="pt-1">
+              <div class="flex gap-[1.5px] sm:gap-[2px] h-7 sm:h-10 items-stretch justify-center opacity-85">
+                <span class="w-0.5 sm:w-1 theme-bg-ink"></span><span class="w-px sm:w-0.5 theme-bg-ink"></span>
+                <span class="w-1 sm:w-1.5 theme-bg-ink"></span><span class="w-px sm:w-0.5 theme-bg-ink"></span>
+                <span class="w-0.5 sm:w-1 theme-bg-ink"></span><span class="w-1.5 sm:w-2 theme-bg-ink"></span>
+                <span class="w-px sm:w-0.5 theme-bg-ink"></span><span class="w-1 sm:w-1.5 theme-bg-ink"></span>
+                <span class="w-px sm:w-0.5 theme-bg-ink"></span><span class="w-0.5 sm:w-1 theme-bg-ink"></span>
+                <span class="w-1 sm:w-1.5 theme-bg-ink"></span><span class="w-px sm:w-0.5 theme-bg-ink"></span>
+              </div>
+              <span class="block text-center text-[7px] sm:text-[9px] font-bold tracking-[0.15em] sm:tracking-[0.25em] mt-1 opacity-70">1708-2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button id="s8-replay-btn" type="button" class="mt-6 px-7 py-2.5 rounded-full bg-[#FDFBF7] border-2 theme-border-ink theme-ink font-display text-sm tracking-wider theme-shadow active:translate-y-0.5 transition">
+        REPLAY MEMORIES ↺
+      </button>
+    </section>
+
+  </main>
+
+  <script src="config.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
